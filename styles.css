@@ -1,0 +1,235 @@
+/* --- Global Styles --- */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    line-height: 1.6;
+    background-color: #fff; /* Ensure a white background */
+}
+
+/* Accent Color: The reddish-orange used for headings and buttons */
+:root {
+    --accent-color: #f37968;
+    --dark-color: #1a1a1a;
+}
+
+/* Utility Class for Centered Headings */
+.section-header {
+    text-align: center;
+    margin: 40px auto 30px; /* Center the container */
+    max-width: 1200px;
+}
+
+.section-header h2 {
+    font-weight: 500;
+    font-size: 2em;
+    margin: 0;
+}
+
+.accent-text {
+    color: var(--accent-color);
+}
+
+/* --- 1. & 2. Features Section (Flexbox) --- */
+
+.features-section {
+    /* Use Flexbox to align items horizontally */
+    display: flex; 
+    justify-content: center;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+    gap: 20px;
+    text-align: center;
+}
+
+.feature-item {
+    /* Allow items to grow/shrink equally and set a minimum width */
+    flex: 1 1 200px;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    /* Use Flexbox to center the icon placeholder */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2em;
+}
+
+.dark-bg {
+    background-color: var(--dark-color);
+}
+
+.icon-placeholder {
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+.feature-item h3 {
+    font-size: 1.1em;
+    margin: 0 0 5px;
+}
+
+.feature-item p {
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* --- 3. Featured Guests Section (Flexbox) --- */
+
+.featured-guests-header {
+    margin-top: 80px;
+}
+
+.guests-section {
+    /* Use Flexbox for horizontal card arrangement */
+    display: flex;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+    gap: 30px;
+    text-align: center;
+}
+
+.guest-card {
+    /* Allow cards to grow/shrink equally */
+    flex: 1 1 300px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.guest-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    /* Apply circular image styling */
+    border: 5px solid white; 
+    box-shadow: 0 0 0 1px #eee;
+}
+
+.guest-card h3 {
+    font-size: 1.2em;
+    margin: 5px 0 10px;
+    font-weight: bold;
+}
+
+.guest-card p {
+    font-size: 0.85em;
+    color: #666;
+    height: 3em; 
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.register-button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.8em;
+    transition: background-color 0.3s;
+}
+
+.register-button:hover {
+    background-color: #e56350;
+}
+
+/* --- 4. Buy What's New Section (CSS Grid) --- */
+
+.buy-new-header h2 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.buy-new-section {
+    /* Use CSS Grid for the 5-column layout */
+    display: grid;
+    /* Create 5 columns of equal width */
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    padding: 0 20px;
+}
+
+.buy-new-item {
+    /* Flexbox used internally to stack text below image */
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.item-image {
+    width: 100%;
+    /* Maintain square aspect ratio */
+    aspect-ratio: 1 / 1; 
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.buy-new-item h4 {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.buy-new-item p {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0;
+}
+
+/* --- Responsive Design (Ensuring Flex/Grid adapt on smaller screens) --- */
+
+@media (max-width: 1024px) {
+    .features-section,
+    .guests-section {
+        /* Allow features and guests to wrap to the next line */
+        flex-wrap: wrap; 
+    }
+    
+    .buy-new-section {
+        /* On medium screens, switch from 5 columns to 3 columns */
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}
+
+@media (max-width: 768px) {
+    .feature-item,
+    .guest-card {
+        /* Give each item 45% width to fit two per row with gap */
+        flex: 1 1 45%;
+    }
+
+    .buy-new-section {
+        /* On tablet screens, switch to 2 columns */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .features-section,
+    .guests-section {
+        /* Force single column layout on small phones */
+        flex-direction: column;
+    }
+    
+    .buy-new-section {
+        /* Force single column layout on small phones */
+        grid-template-columns: 1fr;
+    }
+}
